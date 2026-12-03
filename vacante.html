@@ -112,6 +112,13 @@ window.trackEvent = window.trackEvent || function(name, params){
 .v-cta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
 .v-cta .btn-ghost{display:inline-block;padding:13px 24px;border:2px solid #fff;border-radius:10px;color:#fff;text-decoration:none;font-weight:600;}
 
+.v-aff{background:#fff;text-align:center;}
+.v-aff p{max-width:680px;margin:0 auto 22px;color:#555;}
+.v-aff .aff-note{font-size:.82rem;color:#777;margin:18px auto 0;}
+.v-aff .btn-outline{display:inline-block;padding:13px 26px;border:2px solid #0F2B5B;border-radius:10px;color:#0F2B5B;text-decoration:none;font-weight:600;}
+.v-aff .btn-outline:hover{background:#0F2B5B;color:#fff;}
+.v-cta .aff-note{font-size:.8rem;color:#b9c6e0;margin:18px auto 0;}
+.v-cta .aff-note a{color:#fff;}
 .menu a.active{color:#F28C28;}
 
 @media(max-width:768px){
@@ -170,6 +177,7 @@ ml('account', '1999265');
   <div class="v-jump" role="navigation" aria-label="Secțiuni">
     <a href="#croaziere">🚢 Croaziere</a>
     <a href="#sejururi">🏖️ Sejururi</a>
+    <a href="#toata-oferta">🔎 Toată oferta</a>
     <a href="#ghiduri">📘 Ghiduri gratuite</a>
     <a href="#articole">📰 Articole</a>
   </div>
@@ -220,6 +228,17 @@ ml('account', '1999265');
     Spune-ne destinația, perioada și bugetul, iar noi îți trimitem variantele disponibile acum.
     <br><a class="btn" href="solicita-oferta.html?tip=sejur&oferta=Sejur" onclick="trackEvent('travel_offer',{source:'vacante_stay_empty'})">Cere oferte de sejur</a>
   </div>
+</div>
+</section>
+
+<!-- CAUTĂ ÎN TOATĂ OFERTA (link de afiliere Destine Holidays) -->
+<section id="toata-oferta" class="v-section v-aff">
+<div class="container">
+  <h2>Nu ai găsit ce căutai? Caută în toată oferta Destine Holidays</h2>
+  <p>Aici vezi selecția mea. Dacă vrei să cauți singur după destinație, dată și buget, poți deschide platforma completă de rezervări Destine Holidays. Iar dacă preferi să nu cauți, spune-mi ce îți dorești și îți trimit eu variantele.</p>
+  <a class="btn" href="https://app.destine-holidays.ro/a/NTMxY2FiOWI4YzEwOTA1YzAyMmVmYzVmYzM1MTc4OWM" target="_blank" rel="sponsored noopener" onclick="trackEvent('affiliate_click',{location:'vacante_sectiune'})">Caută vacanța ta →</a>
+  <a class="btn-outline" href="solicita-oferta.html" onclick="trackEvent('travel_offer',{source:'vacante_aff'})" style="margin-left:10px;">Preferi să te ajut eu?</a>
+  <p class="aff-note"><strong>Link de afiliere:</strong> dacă rezervi prin acest link, este posibil să primesc un comision de la Destine Holidays, fără niciun cost suplimentar pentru tine.</p>
 </div>
 </section>
 
@@ -275,12 +294,13 @@ ml('account', '1999265');
     <a class="btn" href="solicita-oferta.html" onclick="trackEvent('travel_offer',{source:'vacante_cta'})">Solicită ofertă personalizată</a>
     <a class="btn-ghost" href="tel:+40759012119" onclick="trackEvent('click_tel',{location:'vacante'})">📞 0759 012 119</a>
   </div>
+  <p class="aff-note">Poți căuta și singur în <a href="https://app.destine-holidays.ro/a/NTMxY2FiOWI4YzEwOTA1YzAyMmVmYzVmYzM1MTc4OWM" target="_blank" rel="sponsored noopener" onclick="trackEvent('affiliate_click',{location:'vacante_cta'})">toată oferta Destine Holidays</a> (link de afiliere: posibil comision, fără cost suplimentar pentru tine).</p>
 </div>
 </section>
 
 <footer>
 <p>Toate drepturile rezervate © 2026 Gherasim Marius | Consultant în Asigurări și Servicii Financiare | Partener Destine Broker</p>
-<p style="margin-top:10px;"><a href="index.html">Pagina principală</a> · <a href="blog.html">Blog</a> · <a href="solicita-oferta.html">Solicită ofertă</a></p>
+<p style="margin-top:10px;"><a href="index.html">Pagina principală</a> · <a href="blog.html">Blog</a> · <a href="solicita-oferta.html">Solicită ofertă</a> · <a href="https://app.destine-holidays.ro/a/NTMxY2FiOWI4YzEwOTA1YzAyMmVmYzVmYzM1MTc4OWM" target="_blank" rel="sponsored noopener" onclick="trackEvent('affiliate_click',{location:'vacante_footer'})">Caută în toată oferta Destine Holidays</a></p>
 </footer>
 
 <a class="whatsapp" href="https://wa.me/40759012119" onclick="trackEvent('click_whatsapp')" aria-label="Scrie-ne pe WhatsApp"> 💬 </a>
