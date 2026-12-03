@@ -119,6 +119,10 @@ window.trackEvent = window.trackEvent || function(name, params){
 .v-aff .btn-outline:hover{background:#0F2B5B;color:#fff;}
 .v-cta .aff-note{font-size:.8rem;color:#b9c6e0;margin:18px auto 0;}
 .v-cta .aff-note a{color:#fff;}
+.aff-line{text-align:center;margin:30px auto 0;font-size:1rem;color:#444;}
+.aff-line a{color:#F28C28;font-weight:600;text-decoration:underline;}
+.v-hero .aff-hero{font-size:.98rem;margin:22px 0 0;max-width:none;color:#e6ecf7;}
+.v-hero .aff-hero a{color:#fff;font-weight:600;text-decoration:underline;}
 .menu a.active{color:#F28C28;}
 
 @media(max-width:768px){
@@ -174,6 +178,7 @@ ml('account', '1999265');
   <p>Croaziere și sejururi verificate și actualizate zilnic. Alegi oferta care îți place, iar noi îți confirmăm prețul, disponibilitatea și te ajutăm cu restul.</p>
   <a href="#croaziere" class="btn">Vezi ofertele</a>
   <a href="solicita-oferta.html" class="btn-ghost" onclick="trackEvent('travel_offer',{source:'vacante_hero'})">Solicită ofertă personalizată</a>
+  <p class="aff-hero">Vrei să cauți singur? <a href="https://app.destine-holidays.ro/a/NTMxY2FiOWI4YzEwOTA1YzAyMmVmYzVmYzM1MTc4OWM" target="_blank" rel="sponsored noopener" onclick="trackEvent('affiliate_click',{location:'vacante_hero'})">Vezi toate ofertele Destine Holidays →</a></p>
   <div class="v-jump" role="navigation" aria-label="Secțiuni">
     <a href="#croaziere">🚢 Croaziere</a>
     <a href="#sejururi">🏖️ Sejururi</a>
@@ -214,6 +219,7 @@ ml('account', '1999265');
     Spune-ne în ce lună ai vrea să pleci și ce zonă te tentează, iar noi îți trimitem croazierele disponibile acum.
     <br><a class="btn" href="solicita-oferta.html?tip=croaziera&oferta=Croazier%C4%83" onclick="trackEvent('travel_offer',{source:'vacante_cruise_empty'})">Cere oferte de croazieră</a>
   </div>
+  <p class="aff-line">Nu ai găsit croaziera dorită? <a href="https://app.destine-holidays.ro/a/NTMxY2FiOWI4YzEwOTA1YzAyMmVmYzVmYzM1MTc4OWM" target="_blank" rel="sponsored noopener" onclick="trackEvent('affiliate_click',{location:'vacante_croaziere'})">Caută în toată oferta Destine Holidays →</a></p>
 </div>
 </section>
 
@@ -228,6 +234,7 @@ ml('account', '1999265');
     Spune-ne destinația, perioada și bugetul, iar noi îți trimitem variantele disponibile acum.
     <br><a class="btn" href="solicita-oferta.html?tip=sejur&oferta=Sejur" onclick="trackEvent('travel_offer',{source:'vacante_stay_empty'})">Cere oferte de sejur</a>
   </div>
+  <p class="aff-line">Vrei alte destinații sau alte date? <a href="https://app.destine-holidays.ro/a/NTMxY2FiOWI4YzEwOTA1YzAyMmVmYzVmYzM1MTc4OWM" target="_blank" rel="sponsored noopener" onclick="trackEvent('affiliate_click',{location:'vacante_sejururi'})">Vezi toate ofertele de vacanță Destine Holidays →</a></p>
 </div>
 </section>
 
@@ -238,7 +245,6 @@ ml('account', '1999265');
   <p>Aici vezi selecția mea. Dacă vrei să cauți singur după destinație, dată și buget, poți deschide platforma completă de rezervări Destine Holidays. Iar dacă preferi să nu cauți, spune-mi ce îți dorești și îți trimit eu variantele.</p>
   <a class="btn" href="https://app.destine-holidays.ro/a/NTMxY2FiOWI4YzEwOTA1YzAyMmVmYzVmYzM1MTc4OWM" target="_blank" rel="sponsored noopener" onclick="trackEvent('affiliate_click',{location:'vacante_sectiune'})">Caută vacanța ta →</a>
   <a class="btn-outline" href="solicita-oferta.html" onclick="trackEvent('travel_offer',{source:'vacante_aff'})" style="margin-left:10px;">Preferi să te ajut eu?</a>
-  <p class="aff-note"><strong>Link de afiliere:</strong> dacă rezervi prin acest link, este posibil să primesc un comision de la Destine Holidays, fără niciun cost suplimentar pentru tine.</p>
 </div>
 </section>
 
@@ -267,6 +273,7 @@ ml('account', '1999265');
       <span>Primește ghidul gratuit →</span>
     </a>
   </div>
+  <p class="aff-line">Ai ales destinația? <a href="https://app.destine-holidays.ro/a/NTMxY2FiOWI4YzEwOTA1YzAyMmVmYzVmYzM1MTc4OWM" target="_blank" rel="sponsored noopener" onclick="trackEvent('affiliate_click',{location:'vacante_ghiduri'})">Caută acum vacanța ta →</a></p>
 </div>
 </section>
 
