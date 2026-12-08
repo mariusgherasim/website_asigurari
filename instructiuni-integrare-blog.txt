@@ -1,0 +1,109 @@
+====================================================================
+COD DE ADĂUGAT ÎN index.html — VARIANTA CU PAGINĂ DE BLOG (LISTĂ)
+====================================================================
+
+PASUL 1 — Link nou în meniul de navigare
+
+Găsești în index.html acest bloc (în <header>, în <ul class="menu">):
+
+<li><a href="#recrutare">Carieră</a></li>
+
+Adaugi IMEDIAT ÎNAINTE de el:
+
+<li><a href="blog.html">Blog</a></li>
+
+(Notă: acum e link direct spre pagina blog.html, nu ancoră #blog — la
+fel cum e deja linkul spre Copywriting, care duce spre alt fișier/pagină.)
+
+
+====================================================================
+
+PASUL 2 — Butonul de Blog, sub "Descarcă broșura"
+
+Găsești în index.html, în secțiunea Servicii, exact acest bloc:
+
+<div class="service-card business">
+<div class="overlay">
+<h3>Asigurări Business</h3>
+<p>Protejează afacerea, cashflow-ul și continuitatea activității.</p>
+<a href="https://drive.google.com/file/d/1OH30AK3MNwM-xU_aMm1nRorunPVmhC-3/view"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="holiday-btn"
+   onclick="trackEvent('credit_insurance_brochure')">
+Descarcă broșura
+</a>
+</div>
+</div>
+
+Îl înlocuiești CU TOT cu:
+
+<div class="service-card business">
+<div class="overlay">
+<h3>Asigurări Business</h3>
+<p>Protejează afacerea, cashflow-ul și continuitatea activității.</p>
+<a href="https://drive.google.com/file/d/1OH30AK3MNwM-xU_aMm1nRorunPVmhC-3/view"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="holiday-btn"
+   onclick="trackEvent('credit_insurance_brochure')">
+Descarcă broșura
+</a>
+<a href="blog.html"
+   class="holiday-btn"
+   style="margin-top:10px;background:#0F2B5B;"
+   onclick="trackEvent('blog_click')">
+Blog / Informații utile
+</a>
+</div>
+</div>
+
+(Nu mai e nevoie de id="blog" pe acest div — nu mai folosim ancoră,
+navigarea se face direct către pagina blog.html.)
+
+
+====================================================================
+FIȘIERE DE ÎNCĂRCAT ÎN REPO (ambele, la același nivel cu index.html)
+====================================================================
+
+1. blog.html
+   → pagina cu LISTA tuturor articolelor (grid de carduri)
+
+2. blog-4-semne-dificultate-financiara.html
+   → pagina articolului individual (deja creată anterior, neschimbată
+     ca conținut, doar cu linkul "← Înapoi la Blog" actualizat să
+     ducă spre blog.html)
+
+
+====================================================================
+CUM ADAUGI UN ARTICOL NOU, DE ACUM ÎNCOLO (mereu 2 pași)
+====================================================================
+
+PAS A — Creezi pagina articolului nou
+Cel mai simplu: îmi trimiți conținutul articolului (ca la cel de acum)
+și îți construiesc pagina .html în același stil, gata de încărcat.
+
+PAS B — Adaugi cardul în blog.html
+Deschizi blog.html, găsești comentariul:
+
+<!-- Următorul articol se adaugă aici, ca bloc nou identic -->
+
+Chiar DEASUPRA acestui comentariu, adaugi un bloc nou, copiat exact
+după modelul cardului existent, DOAR schimbând tag-ul, titlul,
+descrierea și linkul:
+
+<div class="blog-card">
+<span class="blog-card-tag">NUME_CATEGORIE</span>
+<h3>TITLUL ARTICOLULUI NOU</h3>
+<p>Descriere scurtă, 1-2 propoziții.</p>
+<div class="blog-card-footer">
+<a href="numele-fisierului-articolului.html" class="btn">Citește articolul</a>
+</div>
+</div>
+
+Cele mai recente articole se pun mereu SUS (primele în listă) — deci
+cardurile noi se adaugă mereu deasupra celor vechi, nu dedesubt.
+
+Grid-ul se aranjează automat (responsive) — nu trebuie să ajustezi
+nimic altceva în CSS, indiferent de câte carduri ajungi să ai.
+====================================================================
