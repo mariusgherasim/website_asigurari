@@ -91,6 +91,30 @@ window.trackEvent = window.trackEvent || function(n,p){ try{ gtag('event', n, p|
 .he-toggle button{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-family:inherit;font-weight:600;cursor:pointer;}
 .he-toggle button.on{background:var(--neon);color:var(--navy);border-color:var(--neon);}
 .he-hint{font-size:.78rem;color:#9fb0c9;margin-top:6px;line-height:1.45;}
+.he-prod{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px 24px;margin-bottom:26px;}
+.he-prod-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.he-prod-h h3{color:#fff;font-size:1.05rem;}
+.he-prod-h span{color:#9fb0c9;font-size:.8rem;}
+.he-ptable{width:100%;border-collapse:separate;border-spacing:0 8px;}
+.he-ptable th{color:#9fb0c9;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:0 8px 2px;}
+.he-ptable td{padding:0 8px;vertical-align:middle;}
+.he-ptable td:first-child{color:#fff;font-weight:600;font-size:.92rem;white-space:nowrap;}
+.he-ptable td small{display:block;color:#9fb0c9;font-weight:400;font-size:.74rem;}
+.he-ptable input,.he-ptable select{width:100%;min-width:70px;padding:9px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.95);color:var(--ink);font-family:inherit;font-size:.92rem;}
+.he-ptable input:focus,.he-ptable select:focus{outline:none;box-shadow:0 0 0 3px rgba(61,255,143,.35);}
+.he-ptable .he-cv{color:var(--neon);font-weight:700;text-align:right;white-space:nowrap;}
+.he-ptable tfoot td{border-top:1px solid rgba(255,255,255,.15);padding-top:10px;}
+@media(max-width:700px){
+  .he-ptable thead{display:none;}
+  .he-ptable,.he-ptable tbody,.he-ptable tr,.he-ptable td{display:block;width:100%;}
+  .he-ptable tr{background:rgba(255,255,255,.04);border-radius:12px;padding:10px 4px;margin-bottom:10px;}
+  .he-ptable td{padding:4px 8px;}
+  .he-ptable td[data-l]::before{content:attr(data-l);display:block;color:#9fb0c9;font-size:.74rem;margin-bottom:3px;}
+  .he-ptable .he-cv{text-align:left;}
+  .he-ptable tfoot tr{background:none;border-top:1px solid rgba(255,255,255,.15);border-radius:0;}
+  .he-ptable tfoot td{border-top:0;padding-top:4px;}
+  .he-ptable tfoot td:empty{display:none;}
+}
 .he-out .he-row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);}
 .he-out .he-row span{color:#cbd6e8;font-size:.95rem;}
 .he-out .he-row b{font-size:1.1rem;white-space:nowrap;}
@@ -267,37 +291,33 @@ ml('account', '1999265');
 <section class="he-sec he-sim-sec" id="simulator">
 <div class="container">
 <h2>Simulator de comisioane pe grila Destine</h2>
-<p class="he-lead">Mută cursoarele și vezi cum se schimbă comisionul în funcție de numărul de polițe, de prima medie, de treapta în care ești și de echipa ta.</p>
+<p class="he-lead">Completează ce vinzi într-o lună, pe fiecare tip de asigurare, apoi alege treapta și echipa. Rezultatul se actualizează pe loc.</p>
+
+<div class="he-prod">
+<div class="he-prod-h"><h3>1. Ce vinzi într-o lună</h3><span>Valorile de pornire sunt doar exemple. Modifică-le după cum lucrezi tu.</span></div>
+<table class="he-ptable">
+<thead><tr><th>Asigurare</th><th>Polițe pe lună</th><th>Prima medie (lei)</th><th>Comision Destine</th><th style="text-align:right">Comisionul tău</th></tr></thead>
+<tbody id="he-prod-body"></tbody>
+<tfoot><tr><td>Total</td><td data-l="Polițe pe lună" id="t-pol"></td><td data-l="Prime încasate" id="t-prime"></td><td></td><td class="he-cv" id="t-com"></td></tr></tfoot>
+</table>
+<p class="he-hint">Comisionul Destine diferă de la un asigurător la altul și de la un produs la altul. Valorile implicite sunt orientative și le poți modifica.</p>
+</div>
 
 <div class="he-sim">
 <div class="he-card">
-<div class="he-range">
-<label for="s-c">Polițe RCA intermediate pe lună (tu) <output id="o-c"></output></label>
-<input id="s-c" type="range" min="1" max="60" step="1" value="10">
-</div>
-<div class="he-range">
-<label for="s-p">Prima medie a unei polițe RCA <output id="o-p"></output></label>
-<input id="s-p" type="range" min="300" max="3000" step="50" value="1000">
-</div>
-<div class="he-range">
-<label>Comisionul RCA încasat de Destine</label>
-<div class="he-toggle" role="group" aria-label="Comision RCA">
-<button type="button" data-r="10" class="on">10%</button>
-<button type="button" data-r="12">12%</button>
-</div>
-<p class="he-hint">Comisionul diferă de la un asigurător la altul. Alege varianta pe care vrei s-o testezi.</p>
-</div>
+<h3 style="color:#fff;font-size:1.05rem;margin-bottom:18px">2. Treapta și echipa ta</h3>
 <div class="he-range">
 <label for="s-l">Treapta ta în planul de carieră</label>
 <select id="s-l"></select>
 </div>
 <div class="he-range">
 <label for="s-t">Colaboratori activi în echipa ta <output id="o-t"></output></label>
-<input id="s-t" type="range" min="0" max="30" step="1" value="0">
+<input id="s-t" type="range" min="0" max="30" step="1" value="3">
 </div>
 <div class="he-range" style="margin-bottom:0">
-<label for="s-k">Polițe RCA pe lună / colaborator <output id="o-k"></output></label>
-<input id="s-k" type="range" min="1" max="30" step="1" value="5">
+<label for="s-f">Cât vinde un colaborator, față de tine <output id="o-f"></output></label>
+<input id="s-f" type="range" min="10" max="100" step="10" value="100">
+<p class="he-hint">La 100%, fiecare colaborator vinde aceleași polițe ca tine, pe fiecare tip de asigurare.</p>
 </div>
 </div>
 
@@ -315,7 +335,7 @@ ml('account', '1999265');
 </div>
 </div>
 
-<p class="he-disc"><strong>Estimare orientativă, nu o promisiune de venit.</strong> Calculul folosește doar polițele RCA: prima × comisionul încasat de Destine × procentul treptei tale. Pentru echipă, am presupus că toți colaboratorii sunt la treapta Aspirant; extra-comisionul este diferența dintre procentul tău și al lor. Comisioanele reale depind de asigurător, de produs și de grila în vigoare. Asigurările de locuință, viață, accidente, călătorie, creditele și vacanțele Destine Holidays au procente separate în grilă.</p>
+<p class="he-disc"><strong>Estimare orientativă, nu o promisiune de venit.</strong> Pentru fiecare poliță: prima × comisionul încasat de Destine × procentul treptei tale (coloana RCA pentru RCA, coloana „asigurări de viață și facultative” pentru celelalte). Pentru echipă, am presupus că toți colaboratorii sunt la treapta Aspirant; extra-comisionul este diferența dintre procentul tău și al lor. Comisioanele reale depind de asigurător, de produs și de grila în vigoare. Creditele, vacanțele Destine Holidays și imobiliarele au grile separate și nu sunt incluse.</p>
 
 <p class="he-perks-t">Pe măsură ce crești, comisionul nu mai este singura formă de câștig. Grila Destine are <b>9 forme de câștig</b>:</p>
 <div class="he-perks">
@@ -476,30 +496,58 @@ function nr(x){ return x.toLocaleString('ro-RO',{maximumFractionDigits:1}); }
   var sel = document.getElementById('s-l');
   GRILA.forEach(function(g,i){
     var o = document.createElement('option');
-    o.value = i; o.textContent = g.n + ' · ' + g.d + ' (' + pct(g.rca) + ' RCA)';
+    o.value = i; o.textContent = g.n + ' · ' + g.d;
+    if (i === 1) o.selected = true; /* pornește de la Broker Debutant */
     sel.appendChild(o);
   });
 })();
 
+/* produse: col = coloana din grilă; punct = lei de primă pentru 1 punct de carieră */
+var PRODUSE = [
+  {id:'rca', n:'RCA',                  sub:'',                                   col:'rca', pol:10, prima:1000, dest:[10,12], punct:350},
+  {id:'acc', n:'Accidente',            sub:'',                                   col:'av',  pol:2,  prima:200,  dest:65,      punct:350},
+  {id:'asr', n:'Asistență rutieră',    sub:'',                                   col:'av',  pol:2,  prima:100,  dest:50,      punct:350},
+  {id:'via', n:'Viață',                sub:'',                                   col:'av',  pol:1,  prima:1500, dest:90,      punct:40},
+  {id:'alt', n:'Altele',               sub:'locuință, CASCO, călătorie, sănătate', col:'av',  pol:3,  prima:300,  dest:30,      punct:350}
+];
+
 /* simulator */
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var rate = 10;
-  document.querySelectorAll('.he-toggle button').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('.he-toggle button').forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on'); rate = +b.dataset.r; calc();
-    });
+  var body = $('he-prod-body'), h = '';
+  PRODUSE.forEach(function(p){
+    var dest = Array.isArray(p.dest)
+      ? '<select id="d-'+p.id+'" aria-label="Comision Destine '+p.n+'">'+p.dest.map(function(v){return '<option value="'+v+'">'+v+'%</option>';}).join('')+'</select>'
+      : '<input id="d-'+p.id+'" type="number" min="0" max="100" step="1" value="'+p.dest+'" aria-label="Comision Destine '+p.n+' (%)">';
+    h += '<tr><td>'+p.n+(p.sub?'<small>'+p.sub+'</small>':'')+'</td>'+
+      '<td data-l="Polițe pe lună"><input id="n-'+p.id+'" type="number" min="0" max="200" step="1" value="'+p.pol+'" aria-label="Polițe '+p.n+' pe lună"></td>'+
+      '<td data-l="Prima medie (lei)"><input id="p-'+p.id+'" type="number" min="0" step="50" value="'+p.prima+'" aria-label="Prima medie '+p.n+' (lei)"></td>'+
+      '<td data-l="Comision Destine (%)">'+dest+'</td>'+
+      '<td class="he-cv" data-l="Comisionul tău" id="c-'+p.id+'"></td></tr>';
   });
-  function calc(){
-    var c = +$('s-c').value, p = +$('s-p').value, li = +$('s-l').value,
-        t = +$('s-t').value, k = +$('s-k').value, L = GRILA[li].rca, A = GRILA[0].rca;
-    $('o-c').textContent = c; $('o-p').textContent = lei(p);
-    $('o-t').textContent = t; $('o-k').textContent = k;
+  body.innerHTML = h;
 
-    var activ  = c * p * rate/100 * L/100;
-    var echipa = t * k * p * rate/100 * Math.max(0, L - A)/100;
+  function num(id){ var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; }
+
+  function calc(){
+    var li = +$('s-l').value, G = GRILA[li], A = GRILA[0];
+    var t = +$('s-t').value, f = +$('s-f').value / 100;
+    $('o-t').textContent = t; $('o-f').textContent = (f*100) + '%';
+
+    var activ = 0, echipa = 0, pol = 0, prime = 0, ptsNV = 0, ptsV = 0;
+    PRODUSE.forEach(function(p){
+      var n = num('n-'+p.id), pr = num('p-'+p.id), d = Math.min(num('d-'+p.id), 100) / 100;
+      var prima = n * pr;
+      var c = prima * d * G[p.col] / 100;
+      var cE = t * f * prima * d * Math.max(0, G[p.col] - A[p.col]) / 100;
+      $('c-'+p.id).textContent = lei(c);
+      activ += c; echipa += cE; pol += n; prime += prima;
+      if (p.punct === 40) ptsV += prima / 40; else ptsNV += prima / 350;
+    });
     var tot = activ + echipa, an = tot * 12;
+    $('t-pol').textContent = nr(pol) + ' polițe';
+    $('t-prime').textContent = lei(prime) + ' prime';
+    $('t-com').textContent = lei(activ);
     $('r-a').textContent = lei(activ);
     $('r-s').textContent = lei(echipa);
     $('r-tot').textContent = lei(tot);
@@ -511,17 +559,20 @@ function nr(x){ return x.toLocaleString('ro-RO',{maximumFractionDigits:1}); }
       $(x[0]+'-v').textContent = lei(x[1]);
     });
 
-    /* puncte cumulate în 12 luni */
-    var ppLuna = c * p / PUNCT, ptLuna = (c + t * k) * p / PUNCT;
+    /* puncte cumulate în 12 luni (350 lei = 1 punct la non-viață, 40 lei = 1 punct la viață) */
+    var ppLuna = ptsNV + ptsV, ptLuna = ppLuna * (1 + t * f);
     var pp12 = ppLuna * 12, pt12 = ptLuna * 12, atins = 0;
     GRILA.forEach(function(g,i){ if ((g.pp===null || pp12 >= g.pp) && (g.pt===null || pt12 >= g.pt)) atins = i; });
     var g = GRILA[atins];
     var txt = 'Puncte pe lună: <b>' + nr(ppLuna) + '</b> personale și <b>' + nr(ptLuna) + '</b> totale (cu echipa). ' +
       'În 12 luni ai cumula <b>' + nr(pp12) + '</b> puncte personale și <b>' + nr(pt12) + '</b> totale, adică pragul de puncte pentru treapta <b>' + g.n + ' · ' + g.d + '</b>.';
     if (g.s !== '—') txt += ' Pentru această treaptă grila cere și o structură în echipă: ' + g.s + '.';
+    if (li === 0 && t > 0) txt += ' <br>La treapta Aspirant nu primești extra-comision din echipă: alege o treaptă mai mare ca să vezi diferența.';
     $('r-pts').innerHTML = txt;
   }
-  ['s-c','s-p','s-l','s-t','s-k'].forEach(function(id){ $(id).addEventListener('input', calc); });
+  document.querySelectorAll('#simulator input, #simulator select').forEach(function(el){
+    el.addEventListener('input', calc); el.addEventListener('change', calc);
+  });
   calc();
 })();
 
